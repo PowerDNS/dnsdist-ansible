@@ -465,11 +465,14 @@ Tags for `--tags` / `--skip-tags`:
 - `repository`: repo and GPG key setup, APT pinning, removal of stale versioned repo files.
 - `install`: package installation and removal.
 - `config` (alias `configure`): config files, systemd overrides, control socket key.
-- `service`: service state.
+- `service`: service state and related handlers.
 - `always`: OS variable import.
 
 Repository tasks are also tagged `install`. The control socket key tasks are tagged `install`,
 `configure` and `config`, so the key exists before the config is rendered.
+
+The service state tasks are tagged `config` and `service`: `--tags config` also applies the
+desired service state, and `--skip-tags config,service` leaves it alone and only installs.
 
 Contributors: tags belong on the tasks inside `install.yml`, `configure.yml` and `repo-*.yml`, not
 only on the `include_tasks` in `tasks/main.yml`. A dynamic `include_tasks` does not pass its tags

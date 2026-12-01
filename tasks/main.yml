@@ -110,6 +110,10 @@
 # in for a configuration that asks for a console - so with no `console` section
 # there is nowhere to put a key. Generating one anyway would report `changed` on
 # every converge for a key that is never written and never used.
+#
+# Tagged like its only reader, the configuration tasks: with `install` as well, a
+# `--skip-tags install` run would drop the key and render a configuration without
+# setKey() or console.key.
 - name: Create encryption key
   when:
     - dnsdist_generatekey | bool
@@ -117,7 +121,6 @@
       dnsdist_config_format == 'lua'
       or (_dnsdist_config_yaml_merged | default({})).console is defined
   tags:
-    - install
     - configure
     - config
   block:

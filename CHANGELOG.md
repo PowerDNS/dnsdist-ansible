@@ -1,6 +1,7 @@
 ## Unreleased
 
 BUG FIXES:
+- Stop tagging the console key tasks `install`. They run with the configuration tasks that read the key, so `--skip-tags install` no longer drops the key and renders a configuration without it, while the service is restarted
 - Tag the service state tasks `config` and `service`, so `--tags config` also applies the desired service state and `--skip-tags config,service` leaves it alone and only installs ([\#215](https://github.com/PowerDNS/dnsdist-ansible/pull/215))
 
 ## v1.7.3 (24-08-2026)

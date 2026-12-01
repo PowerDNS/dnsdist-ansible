@@ -468,8 +468,9 @@ Tags for `--tags` / `--skip-tags`:
 - `service`: service state and related handlers.
 - `always`: OS variable import.
 
-Repository tasks are also tagged `install`. The control socket key tasks are tagged `install`,
-`configure` and `config`, so the key exists before the config is rendered.
+Repository tasks are also tagged `install`. The control socket key tasks are tagged `configure`
+and `config`, like the configuration tasks that read the key, so `--skip-tags install` keeps the key
+and `--skip-tags config` drops both.
 
 The service state tasks are tagged `config` and `service`: `--tags config` also applies the
 desired service state, and `--skip-tags config,service` leaves it alone and only installs.

@@ -1,7 +1,7 @@
-## Unreleased
+## v1.7.5 (02-12-2026)
 
 BUG FIXES:
-- Install EPEL on RedHat-family hosts that use the distribution packages (`dnsdist_install_repo` empty) when `dnsdist_install_epel` is true, the default. The EPEL tasks only ran as part of the custom repository setup, so on these hosts a package that comes from EPEL, `dnsdist` included, was not found
+- Install EPEL on RedHat-family hosts that use the distribution packages (`dnsdist_install_repo` empty) when `dnsdist_install_epel` is true, the default. The EPEL tasks only ran as part of the custom repository setup, so on these hosts a package that comes from EPEL, `dnsdist` included, was not found ([\#218](https://github.com/PowerDNS/dnsdist-ansible/pull/218))
 
 ## v1.7.4 (01-12-2026)
 

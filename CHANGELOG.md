@@ -1,3 +1,8 @@
+## Unreleased
+
+BUG FIXES:
+- Drop the version pins of `dnsdist_package_version` and of `dnsdist_additional_packages` when `dnsdist_package_state` is `absent`. The removal asked the package manager for those exact versions, so on a host running another version the packages stayed and the task reported `ok`
+
 ## v1.7.5 (02-12-2026)
 
 BUG FIXES:

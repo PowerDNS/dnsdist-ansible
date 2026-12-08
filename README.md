@@ -77,7 +77,7 @@ The name of the dnsdist package: "dnsdist" on both RHEL and Debian derivates dis
 dnsdist_package_version: ""
 ```
 
-Optionally, allow to set a specific version of the dnsdist package to be installed.
+Optionally, allow to set a specific version of the dnsdist package to be installed. The version is ignored when `dnsdist_package_state` is `"absent"`: the removal names the bare package, so it finds whichever version is installed.
 
 ```yaml
 dnsdist_package_state: "present"
@@ -102,7 +102,7 @@ The name of the dnsdist debug symbols package to be installed when `dnsdist_inst
 dnsdist_additional_packages: []
 ```
 
-List of additional packages to install, list support version pining for each of the packages.
+List of additional packages to install, list support version pining for each of the packages. The versions are ignored when `dnsdist_package_state` is `"absent"`.
 
 ```yaml
 dnsdist_acls: []

@@ -7,10 +7,13 @@
       ansible.builtin.set_fact:
         _version_separator: "{{ '=' if ansible_facts.os_family == 'Debian' else '-' }}"
 
+    # A removal names the bare packages, so it finds whichever version is installed.
     - name: Prefix package version with separator
       ansible.builtin.set_fact:
         _dnsdist_package_version: "{{ _version_separator }}{{ dnsdist_package_version }}"
-      when: dnsdist_package_version | length > 0
+      when:
+        - dnsdist_package_version | length > 0
+        - dnsdist_package_state != 'absent'
 
     - name: Uninstall dnsdist and related packages
       ansible.builtin.package:
@@ -45,7 +48,7 @@
           {%- set packages = [] -%}
           {%- for pkg in dnsdist_additional_packages -%}
           {%-   if pkg is mapping -%}
-          {%-     set _ = packages.append(pkg.name ~ (_version_separator ~ pkg.version if (pkg.version is defined and pkg.version | length > 0) else '')) -%}
+          {%-     set _ = packages.append(pkg.name ~ (_version_separator ~ pkg.version if (pkg.version is defined and pkg.version | length > 0 and dnsdist_package_state != 'absent') else '')) -%}
           {%-   else -%}
           {%-     set _ = packages.append(pkg) -%}
           {%-   endif -%}

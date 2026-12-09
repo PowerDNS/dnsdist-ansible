@@ -1,6 +1,6 @@
 ---
 - name: Install EPEL repositories on RedHat-family distributions
-  when: dnsdist_install_epel
+  when: dnsdist_install_epel | bool
   tags:
     - install
     - repository

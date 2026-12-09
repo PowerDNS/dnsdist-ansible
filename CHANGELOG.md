@@ -1,3 +1,8 @@
+## Unreleased
+
+BREAKING CHANGES:
+- `dnsdist_install_epel` defaults to `true` only when `dnsdist_install_repo` is set. With the distribution packages EPEL is no longer installed unless `dnsdist_install_epel` is set to `true`, which is needed where the packages come from EPEL
+
 ## v1.7.6 (08-12-2026)
 
 BUG FIXES:

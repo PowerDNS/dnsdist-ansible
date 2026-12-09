@@ -1,7 +1,7 @@
-## Unreleased
+## v1.8.0 (09-12-2026)
 
 BREAKING CHANGES:
-- `dnsdist_install_epel` defaults to `true` only when `dnsdist_install_repo` is set. With the distribution packages EPEL is no longer installed unless `dnsdist_install_epel` is set to `true`, which is needed where the packages come from EPEL
+- `dnsdist_install_epel` defaults to `true` only when `dnsdist_install_repo` is set. With the distribution packages EPEL is no longer installed unless `dnsdist_install_epel` is set to `true`, which is needed where the packages come from EPEL ([\#222](https://github.com/PowerDNS/dnsdist-ansible/pull/222))
 
 ## v1.7.6 (08-12-2026)
 

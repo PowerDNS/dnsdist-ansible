@@ -45,9 +45,10 @@ dnsdist_install_repo: ""
 #   roles:
 #    - { role: PowerDNS.dnsdist }
 
-# Install the EPEL repository.
-# EPEL is needed to satisfy some dnsdist dependencies like libsodium
-dnsdist_install_epel: true
+# Install the EPEL repository. EPEL is needed to satisfy some dependencies of the
+# packages of a PowerDNS repository, so it defaults to true when dnsdist_install_repo
+# is set. Set it to true with the distribution packages to install from EPEL.
+dnsdist_install_epel: "{{ dnsdist_install_repo | length > 0 }}"
 
 # The name of the dnsdist package
 dnsdist_package_name: "{{ default_dnsdist_package_name }}"

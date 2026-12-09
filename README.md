@@ -61,11 +61,13 @@ The examples above, show how to install DNSdist from the official PowerDNS repos
 It is also possible to install dnsdist from custom repositories as demonstrated in the example above.
 
 ```yaml
-dnsdist_install_epel: true
+dnsdist_install_epel: "{{ dnsdist_install_repo | length > 0 }}"
 ```
 
-By default, install EPEL to satisfy some DNSdist dependencies like `lidsodium`.
-To skip the installation of EPEL set the `dnsdist_install_epel` variable to `false`.
+Install the EPEL repository on RedHat-family distributions. By default EPEL is installed only together
+with a PowerDNS repository (`dnsdist_install_repo` set), to satisfy dependencies of its packages like `libsodium`.
+With the distribution packages (`dnsdist_install_repo` empty) EPEL is left alone; set `dnsdist_install_epel` to `true`
+to install the packages from EPEL. Set it to `false` to never install EPEL.
 
 ```yaml
 dnsdist_package_name: "{{ default_dnsdist_package_name }}"
